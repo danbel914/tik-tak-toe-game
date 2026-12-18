@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#1a1640" />
+  <title>Tic Tac Toe</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Animated background blobs -->
+  <div class="bg-blobs" aria-hidden="true"><span></span><span></span><span></span></div>
+
+  <main class="app">
+    <header class="header">
+      <h1>Tic<span class="dot">·</span>Tac<span class="dot">·</span>Toe</h1>
+
+      <div class="options">
+        <div class="modes" role="group" aria-label="Game mode">
+          <button class="mode active" data-mode="pvp" aria-pressed="true">👥 2 Players</button>
+          <button class="mode" data-mode="ai" aria-pressed="false">🤖 vs Computer</button>
+        </div>
+
+        <label class="difficulty" id="difficultyWrap" hidden>
+          <span>Difficulty</span>
+          <select id="difficulty">
+            <option value="easy">Easy</option>
+            <option value="medium">Medium</option>
+            <option value="hard" selected>Unbeatable</option>
+          </select>
+        </label>
+      </div>
+    </header>
+
+    <section class="scoreboard" aria-label="Scores">
+      <div class="score x" id="scoreCardX">
+        <span class="label" id="labelX">Player X</span>
+        <span class="value" id="scoreX">0</span>
+      </div>
+      <div class="score draw" id="scoreCardDraw">
+        <span class="label">Draws</span>
+        <span class="value" id="scoreDraw">0</span>
+      </div>
+      <div class="score o" id="scoreCardO">
+        <span class="label" id="labelO">Player O</span>
+        <span class="value" id="scoreO">0</span>
+      </div>
+    </section>
+
+    <p class="status" id="status" aria-live="polite"></p>
+
+    <div class="board" id="board" role="grid" aria-label="Tic Tac Toe board"></div>
+
+    <div class="controls">
+      <button class="btn primary" id="newRound">↻ New Round</button>
+      <button class="btn ghost" id="resetScores">Reset Scores</button>
+    </div>
+  </main>
+
+  <!-- Result pop-up -->
+  <div class="modal" id="modal" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-icon" id="modalIcon"></div>
+      <h2 id="modalTitle"></h2>
+      <p id="modalText"></p>
+      <button class="btn primary" id="playAgain">Play Again</button>
+    </div>
+  </div>
+
+  <canvas id="confetti" aria-hidden="true"></canvas>
+
+  <script src="script.js"></script>
+</body>
+</html>
